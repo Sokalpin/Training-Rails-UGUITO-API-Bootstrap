@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   devise_for :admin_users, ActiveAdmin::Devise.config
   ActiveAdmin.routes(self)
   
-  api_version(module: 'api/v1', path: { value: 'api/v1' }, defaults: { format: :json }) do
+    api_version(module: 'api/v1', path: { value: 'api/v1' }, defaults: { format: :json }) do
     devise_for :users, singular: :user,
                        path_names: {
                          sign_in: 'sessions',
@@ -21,8 +21,8 @@ Rails.application.routes.draw do
     resource :users do
       get :current
     end
+    resources :health_check, only: :show
   end
-
   get '/async_request/jobs/:id', to: 'async_request/jobs#show'
 
   # For details on the DSL available within this file, see http://guides.rubyonrails.org/routing.html
