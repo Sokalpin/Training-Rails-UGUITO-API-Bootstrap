@@ -20,4 +20,5 @@ class Book < ApplicationRecord
 
   belongs_to :utility
   belongs_to :user
+  validates :isbn, uniqueness:true, allow_nil:true, length: { is: 13 }
 end
