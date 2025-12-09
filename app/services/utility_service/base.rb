@@ -41,6 +41,15 @@ module UtilityService
       )
     end
 
+    def retrieve_notes(params)
+      req_url, req_query = body_for(:retrieve_notes, params)
+      process_response(
+        get(req_url, query: req_query),
+        success_response_method: :map_notes,
+        failed_response_method: :default_response
+      )
+    end
+
     private
 
     def build_utility_service_methods

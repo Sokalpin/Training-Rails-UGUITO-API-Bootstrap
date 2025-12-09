@@ -5,6 +5,17 @@ module UtilityService
         { books: map_books(response_body['Libros']) }
       end
 
+      def map_notes(response)
+        Array(response['Notas']).map do |n|
+          {
+            id: n['Id'],
+            title: n['Titulo'],
+            content: n['Contenido'],
+            author: n['Autor']
+          }
+        end
+      end
+
       private
 
       def map_books(books)
