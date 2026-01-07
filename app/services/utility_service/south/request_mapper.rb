@@ -6,6 +6,12 @@ module UtilityService
           Autor: params['author']
         }
       end
+
+      def retrieve_notes(params)
+        {
+          author: params['author']
+        }
+      end
     end
   end
 end

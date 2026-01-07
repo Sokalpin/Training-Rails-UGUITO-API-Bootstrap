@@ -1,6 +1,17 @@
 module UtilityService
   module North
     class ResponseMapper < UtilityService::ResponseMapper
+      def map_notes(response)
+        Array(response['notes']).map do |note|
+          {
+            id: note['id'],
+            title: note['title'],
+            content: note['content'],
+            author: note['author']
+          }
+        end
+      end
+
       def retrieve_books(_response_code, response_body)
         { books: map_books(response_body['libros']) }
       end
