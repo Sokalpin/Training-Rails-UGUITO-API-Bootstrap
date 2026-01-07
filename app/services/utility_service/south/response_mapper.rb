@@ -6,12 +6,12 @@ module UtilityService
       end
 
       def map_notes(response)
-        Array(response['Notas']).map do |n|
+        Array(response['Notas']).map do |note|
           {
-            id: n['Id'],
-            title: n['Titulo'],
-            content: n['Contenido'],
-            author: n['Autor']
+            id: note['Id'],
+            title: note['Titulo'],
+            content: note['Contenido'],
+            author: note['Autor']
           }
         end
       end

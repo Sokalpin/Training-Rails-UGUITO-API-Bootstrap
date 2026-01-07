@@ -33,6 +33,16 @@ describe Api::V1::NotesController, type: :controller do
       end
     end
 
+    context 'when the author parameter is missing' do
+      include_context 'with authenticated user'
+
+      before { get :index_async }
+
+      it 'returns status code bad request' do
+        expect(response).to have_http_status(:bad_request)
+      end
+    end
+
     context 'when the user is not authenticated' do
       before { get :index_async }
 

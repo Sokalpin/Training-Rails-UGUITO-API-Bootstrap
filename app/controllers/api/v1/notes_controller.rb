@@ -11,11 +11,7 @@ module Api
       private
 
       def index_async_params
-        {
-          author: params.require(:author),
-          page: params[:page],
-          per_page: params[:per_page]
-        }
+        params.permit(:author)
       end
     end
   end

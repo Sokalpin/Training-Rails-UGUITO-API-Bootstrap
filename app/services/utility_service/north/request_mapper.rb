@@ -8,13 +8,9 @@ module UtilityService
       end
 
       def retrieve_notes(params)
-        url = utility.notes_data_url
-        query = {
-          author: params['author'],
-          page: params['page'],
-          per_page: params['per_page']
+        {
+          author: params['author']
         }
-        [url, query]
       end
     end
   end
